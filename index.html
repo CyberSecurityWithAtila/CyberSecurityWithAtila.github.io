@@ -7,6 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f5f8fb;--surface:#fff;--text:#0f1b2d;--muted:#54627a;--accent:#0a7cff;--accent2:#00b377;--border:#dbe3ee;--hero:#e6f0ff;
+--fs-2xs:12.5px;--fs-sm:14.5px;--fs-md:17.5px;--fs-lg:20px;--fs-xl:26px;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#000000;--surface:#121212;--text:#e8eef8;--muted:#9aa9c0;--accent:#4aa3ff;--accent2:#2fd69b;--border:#242424;--hero:#111111}}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#000000;--surface:#121212;--text:#e8eef8;--muted:#9aa9c0;--accent:#4aa3ff;--accent2:#2fd69b;--border:#242424;--hero:#111111}
@@ -26,7 +27,7 @@ h2{font-size:26px;margin:0 0 20px}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px}
 .card .ic{font-size:30px}
 .card h3{margin:6px 0;font-size:18px}
-.card p{margin:0;color:var(--muted);font-size:15px}
+.card p{margin:0;color:var(--muted);font-size:var(--fs-sm);line-height:1.75}
 ol.tips{padding:0;margin:0;list-style:none;counter-reset:t}
 ol.tips li{counter-increment:t;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 56px 14px 16px;margin-bottom:10px;position:relative}
 ol.tips li::before{content:counter(t);position:absolute;right:14px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--accent2);color:#fff;text-align:center;line-height:28px;font-weight:700}
@@ -34,14 +35,14 @@ ol.tips li::before{content:counter(t);position:absolute;right:14px;top:14px;widt
 .checker input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit;direction:ltr;text-align:left}
 .bar{height:10px;border-radius:6px;background:var(--border);margin:14px 0 8px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:#e5484d;transition:width .3s,background .3s}
-#msg{margin:0;color:var(--muted);font-size:15px}
-footer{text-align:center;color:var(--muted);padding:28px 0;border-top:1px solid var(--border);font-size:14px}
+#msg{margin:0;color:var(--muted);font-size:var(--fs-sm)}
+footer{text-align:center;color:var(--muted);padding:28px 0;border-top:1px solid var(--border);font-size:var(--fs-sm)}
 summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 summary::-webkit-details-marker{display:none}
 .arr{flex:none;width:32px;height:32px;border-radius:50%;background:var(--hero);border:1px solid var(--border);position:relative;transition:transform .25s}
 .arr::after{content:"";position:absolute;left:11px;top:9px;width:8px;height:8px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
 details[open]>summary .arr{transform:rotate(-90deg)}
-.more{margin-top:14px;padding-top:14px;border-top:1px dashed var(--border);color:var(--text);font-size:15px}
+.more{margin-top:14px;padding-top:14px;border-top:1px dashed var(--border);color:var(--text);font-size:var(--fs-sm);line-height:1.75}
 .more b{color:var(--accent)}
 .more ul{margin:6px 0 0;padding-right:20px}
 .grid{align-items:start}
@@ -57,7 +58,7 @@ ol.tips summary span.t{font-weight:700}
 .cta p{color:var(--muted);margin:0 0 18px}
 .back{display:inline-block;margin-bottom:16px;color:var(--accent);text-decoration:none;font-weight:700}
 .faq details.card{margin-bottom:10px}
-.faq h3{margin:0;font-size:17px}
+.faq h3{margin:0;font-size:var(--fs-md)}
 .gen{margin-bottom:40px}
 .gbox{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px}
 .gbox label{display:block;margin-bottom:8px;cursor:pointer}
@@ -68,7 +69,7 @@ ol.tips summary span.t{font-weight:700}
 .gacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .btn-b{border:0;font:inherit;cursor:pointer}
 .btn-ghost{background:var(--hero);color:var(--accent);border:1px solid var(--border)}
-#gMsg{margin:10px 0 0;color:var(--muted);font-size:14px}
+#gMsg{margin:10px 0 0;color:var(--muted);font-size:var(--fs-sm)}
 #claudeFab{position:fixed;left:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:20;display:none;align-items:center;justify-content:center;width:50px;height:50px;background:var(--surface);border:1px solid var(--border);border-radius:50%;text-decoration:none;color:var(--text);box-shadow:0 4px 16px rgba(0,0,0,.25);transition:transform .2s}
 #claudeFab.show{display:flex}
 #claudeFab:active{transform:scale(.96)}
@@ -79,11 +80,15 @@ ol.tips summary span.t{font-weight:700}
 html{scroll-behavior:smooth}
 body{letter-spacing:.1px}
 .wrap{max-width:1040px}
-eyebrow,.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.5px;color:var(--accent);background:color-mix(in srgb, var(--accent) 14%, transparent);padding:5px 14px;border-radius:999px;margin-bottom:14px}
+eyebrow,.eyebrow{display:inline-block;font-size:var(--fs-2xs);font-weight:700;letter-spacing:.5px;color:var(--accent);background:color-mix(in srgb, var(--accent) 14%, transparent);padding:5px 14px;border-radius:999px;margin-bottom:14px}
 header.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--accent) 16%, var(--hero)) 0%, var(--hero) 60%);padding:72px 0 60px;border-bottom:1px solid var(--border)}
 header.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(color-mix(in srgb, var(--accent) 22%, transparent) 1px, transparent 1px);background-size:26px 26px;opacity:.35;pointer-events:none}
 header.hero .wrap{position:relative}
-.shield{font-family:'Courier New',monospace;font-size:clamp(16px,4vw,26px);font-weight:700;color:var(--accent);direction:ltr;display:inline-block;filter:drop-shadow(0 6px 18px color-mix(in srgb, var(--accent) 35%, transparent))}
+.shield{font-family:'Courier New',monospace;font-size:clamp(16px,4vw,26px);font-weight:700;color:var(--accent);direction:ltr;display:inline-block;animation:pulseGlow 3.2s ease-in-out infinite}
+@keyframes pulseGlow{0%,100%{filter:drop-shadow(0 6px 16px color-mix(in srgb, var(--accent) 30%, transparent))}50%{filter:drop-shadow(0 8px 26px color-mix(in srgb, var(--accent) 55%, transparent))}}
+@keyframes driftDots{from{background-position:0 0}to{background-position:26px 26px}}
+header.hero::before{animation:driftDots 7s linear infinite}
+@media(prefers-reduced-motion:reduce){.shield{animation:none}header.hero::before{animation:none}}
 h1{letter-spacing:-.5px}
 .hero p{font-size:16.5px}
 .btn{box-shadow:0 8px 22px color-mix(in srgb, var(--accent) 40%, transparent);transition:transform .2s,box-shadow .2s;position:relative}
@@ -94,7 +99,7 @@ h2::before{content:"";position:absolute;right:0;top:4px;bottom:4px;width:5px;bor
 .card{border-radius:18px;transition:transform .25s,box-shadow .25s,border-color .25s;box-shadow:0 1px 2px rgba(0,0,0,.06),-10px 10px 28px -8px rgba(168,85,247,.38),10px -8px 26px -10px rgba(168,85,247,.22)}
 .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.14),-12px 14px 32px -6px rgba(168,85,247,.45),12px -10px 30px -8px rgba(168,85,247,.28);border-color:color-mix(in srgb, var(--accent) 35%, var(--border))}
 .card .ic{width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:color-mix(in srgb, var(--accent) 12%, var(--hero));font-size:26px;margin-bottom:4px}
-.card h3{font-size:17.5px;font-weight:700}
+.card h3{font-size:var(--fs-md);font-weight:700}
 ol.tips li{border-radius:14px;transition:box-shadow .2s,border-color .2s;box-shadow:-8px 8px 24px -8px rgba(168,85,247,.32)}
 ol.tips li:hover{box-shadow:0 8px 20px rgba(0,0,0,.1),-10px 10px 28px -8px rgba(168,85,247,.4);border-color:color-mix(in srgb, var(--accent2) 35%, var(--border))}
 ol.tips li::before{box-shadow:0 4px 10px color-mix(in srgb, var(--accent2) 45%, transparent)}
@@ -109,7 +114,7 @@ footer{padding:40px 0 32px;border-top:1px solid var(--border);line-height:1.8}
 .cardlink{cursor:pointer;outline:none}
 .cardlink:hover,.cardlink:focus-visible{border-color:color-mix(in srgb, var(--accent) 45%, var(--border))}
 .cardlink:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent)}
-.faqcard h3{margin:0;font-size:17px;position:relative;padding-left:26px}
+.faqcard h3{margin:0;font-size:var(--fs-md);position:relative;padding-left:26px}
 .faqcard h3::after{content:"←";position:absolute;left:0;top:0;color:var(--accent);font-weight:400}
 li.tiplink{list-style:none;position:relative;cursor:pointer}
 li.tiplink:hover{box-shadow:0 8px 20px rgba(0,0,0,.1),-10px 10px 28px -8px rgba(168,85,247,.4)}
@@ -119,7 +124,7 @@ li.tiplink::after{content:"←";position:absolute;left:16px;top:16px;color:var(-
 #dTitle{margin:0 0 6px}
 .dsub{margin:0;color:var(--muted);font-size:15.5px}
 .dbody{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:-10px 10px 30px -8px rgba(168,85,247,.32),10px -8px 26px -10px rgba(168,85,247,.18)}
-.dbody p{margin:0 0 14px}
+.dbody p{margin:0 0 14px;line-height:1.8;font-size:var(--fs-base,16px)}
 .dbody p:last-child{margin-bottom:0}
 .dbody ul{margin:6px 0 14px;padding-right:20px}
 .dbody b{color:var(--accent)}
@@ -153,7 +158,52 @@ html[dir="ltr"] li.tiplink::after{left:auto;right:16px;content:"→"}
 html[dir="ltr"] #toTopBtn{right:auto;left:14px}
 html[dir="ltr"] #claudeFab{left:auto;right:14px}
 #scrollBar{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:50;transition:width .12s linear}
-.qexplain{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--hero);font-size:14px;color:var(--text)}
+#chartLine{stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 1.6s ease}
+.chart-wrap.drawn #chartLine{stroke-dashoffset:0}
+#chartPoints circle{opacity:0;transform:scale(.4);transform-origin:center;transform-box:fill-box;transition:opacity .35s ease,transform .35s ease}
+.chart-wrap.drawn #chartPoints circle{opacity:1;transform:scale(1)}
+#chartPoints circle:nth-child(1){transition-delay:.15s}
+#chartPoints circle:nth-child(2){transition-delay:.35s}
+#chartPoints circle:nth-child(3){transition-delay:.55s}
+#chartPoints circle:nth-child(4){transition-delay:.75s}
+#chartPoints circle:nth-child(5){transition-delay:.95s}
+#chartPoints circle:nth-child(6){transition-delay:1.15s}
+#chartPoints circle:nth-child(7){transition-delay:1.35s}
+#chartPoints circle:nth-child(8){transition-delay:1.55s}
+.chartval{opacity:0;transition:opacity .4s ease}
+.chart-wrap.drawn .chartval{opacity:1;transition-delay:1.7s}
+.chart-tip{cursor:default}
+.pageview{transition:opacity .22s ease,transform .22s ease}
+.pageview.page-leave{opacity:0;transform:translateY(8px)}
+@media(prefers-reduced-motion:reduce){.pageview{transition:none}.pageview.page-leave{opacity:1;transform:none}}
+
+/* Custom checkboxes & radios */
+.checklist input[type=checkbox],.gopts input[type=checkbox]{
+ appearance:none;-webkit-appearance:none;width:20px;height:20px;flex:none;border-radius:6px;
+ border:2px solid var(--border);background:var(--surface);cursor:pointer;position:relative;
+ transition:background .15s ease,border-color .15s ease,transform .1s ease;margin:0
+}
+.gopts input[type=checkbox]{margin-left:8px}
+.checklist input[type=checkbox]:checked,.gopts input[type=checkbox]:checked{
+ background-color:var(--accent2);border-color:var(--accent2);
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='4 12 9 17 20 6'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-position:center;background-size:13px 13px
+}
+.checklist input[type=checkbox]:active,.gopts input[type=checkbox]:active{transform:scale(.88)}
+.quiz-opt input[type=radio]{
+ appearance:none;-webkit-appearance:none;width:19px;height:19px;flex:none;border-radius:50%;
+ border:2px solid var(--border);background:var(--surface);cursor:pointer;position:relative;
+ transition:background .15s ease,border-color .15s ease,transform .1s ease;margin:0
+}
+.quiz-opt input[type=radio]:checked{
+ border-color:var(--accent);
+ background:radial-gradient(circle, var(--accent) 0 42%, var(--surface) 44%)
+}
+.quiz-opt.correct input[type=radio]:checked{background:radial-gradient(circle, var(--accent2) 0 42%, var(--surface) 44%);border-color:var(--accent2)}
+.quiz-opt.wrong input[type=radio]:checked{background:radial-gradient(circle, #e5484d 0 42%, var(--surface) 44%);border-color:#e5484d}
+.quiz-opt input[type=radio]:active{transform:scale(.88)}
+.navitem:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.qexplain{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--hero);font-size:var(--fs-sm);line-height:1.7;color:var(--text)}
 .qexplain.show{display:block}
 @media print{
  body *{visibility:hidden}
@@ -181,7 +231,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 88px)}
 <a id="claudeFab" href="https://claude.ai" target="_blank" rel="noopener" aria-label="هوش مصنوعی">
 <span class="cicon"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3L13.8 9.2L20 11L13.8 12.8L12 19L10.2 12.8L4 11L10.2 9.2L12 3Z" fill="#fff"/></svg></span>
 </a>
-<main id="home">
+<main id="home" class="pageview">
 <header class="hero"><div class="wrap">
 <span class="eyebrow" id="txtEyebrow">راهنمای جامع امنیت سایبری</span>
 <div class="shield">&lt;CyberSecurity = "true"/&gt;</div>
@@ -211,7 +261,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 88px)}
 </div>
 <div class="checker" style="margin-top:16px">
 <p style="margin:0 0 6px"><b id="warnLabel">نشانه‌های هشداردهنده:</b></p>
-<p id="warnDesc" style="margin:0;color:var(--muted);font-size:15px">تخلیه سریع باتری، داغ شدن یا کند شدن ناگهانی دستگاه، نصب برنامه‌هایی که خودتان نصب نکرده‌اید، افزایش غیرعادی مصرف دیتا، باز شدن خودکار پنجره‌ها یا دوربین/میکروفون، و قطعی یا کندی غیرمعمول Wi-Fi.</p>
+<p id="warnDesc" style="margin:0;color:var(--muted);font-size:14.5px;line-height:1.75">تخلیه سریع باتری، داغ شدن یا کند شدن ناگهانی دستگاه، نصب برنامه‌هایی که خودتان نصب نکرده‌اید، افزایش غیرعادی مصرف دیتا، باز شدن خودکار پنجره‌ها یا دوربین/میکروفون، و قطعی یا کندی غیرمعمول Wi-Fi.</p>
 </div>
 </div></section>
 
@@ -236,6 +286,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 88px)}
 <section><div class="wrap">
 <h2 id="h2Chart">روند رشد حملات سایبری در جهان</h2>
 <div class="checker" style="overflow-x:auto">
+<div class="chart-wrap" id="chartWrap">
 <svg viewBox="0 0 760 340" style="width:100%;height:auto;min-width:560px;direction:ltr" role="img" aria-label="نمودار روند صعودی حملات سایبری از سال ۱۳۹۰ تا امروز">
 <defs>
 <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
@@ -252,9 +303,26 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 88px)}
 <line x1="50" y1="40" x2="730" y2="40" stroke-dasharray="4 4"/>
 </g>
 <path d="M50,245 L146,236 L242,220 L338,198 L434,172 L530,138 L626,95 L722,46 L722,270 L50,270 Z" fill="url(#chartFill)"/>
-<polyline points="50,245 146,236 242,220 338,198 434,172 530,138 626,95 722,46" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-<g fill="var(--accent)">
-<circle cx="50" cy="245" r="5"/><circle cx="146" cy="236" r="5"/><circle cx="242" cy="220" r="5"/><circle cx="338" cy="198" r="5"/><circle cx="434" cy="172" r="5"/><circle cx="530" cy="138" r="5"/><circle cx="626" cy="95" r="5"/><circle cx="722" cy="46" r="5"/>
+<polyline id="chartLine" points="50,245 146,236 242,220 338,198 434,172 530,138 626,95 722,46" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="var(--accent)" id="chartPoints">
+<circle class="chart-tip" cx="50" cy="245" r="5"><title>شاخص نسبی تخمینی: ۱.۰×</title></circle>
+<circle class="chart-tip" cx="146" cy="236" r="5"><title>شاخص نسبی تخمینی: ۱.۲×</title></circle>
+<circle class="chart-tip" cx="242" cy="220" r="5"><title>شاخص نسبی تخمینی: ۱.۴×</title></circle>
+<circle class="chart-tip" cx="338" cy="198" r="5"><title>شاخص نسبی تخمینی: ۱.۷×</title></circle>
+<circle class="chart-tip" cx="434" cy="172" r="5"><title>شاخص نسبی تخمینی: ۲.۱×</title></circle>
+<circle class="chart-tip" cx="530" cy="138" r="5"><title>شاخص نسبی تخمینی: ۲.۶×</title></circle>
+<circle class="chart-tip" cx="626" cy="95" r="5"><title>شاخص نسبی تخمینی: ۳.۳×</title></circle>
+<circle class="chart-tip" cx="722" cy="46" r="5"><title>شاخص نسبی تخمینی: ۴.۰×</title></circle>
+</g>
+<g fill="var(--accent)" font-size="13" font-weight="700" font-family="Vazirmatn, Tahoma, sans-serif" text-anchor="middle" class="chartval">
+<text x="50" y="232">۱.۰×</text>
+<text x="146" y="223">۱.۲×</text>
+<text x="242" y="207">۱.۴×</text>
+<text x="338" y="185">۱.۷×</text>
+<text x="434" y="159">۲.۱×</text>
+<text x="530" y="125">۲.۶×</text>
+<text x="626" y="82">۳.۳×</text>
+<text x="722" y="33">۴.۰×</text>
 </g>
 <g fill="var(--muted)" font-size="15" font-family="Vazirmatn, Tahoma, sans-serif" text-anchor="middle">
 <text id="yr0" x="50" y="292">۱۳۹۰</text>
@@ -269,7 +337,8 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 88px)}
 <text id="chartLabel" x="40" y="24" fill="var(--text)" font-size="16" font-weight="700" font-family="Vazirmatn, Tahoma, sans-serif" text-anchor="start">روند کلی (تخمینی)</text>
 </svg>
 </div>
-<p id="chartDesc" style="color:var(--muted);font-size:14px;margin-top:12px">این نمودار برای نمایش روند کلی و صعودی حملات سایبری در جهان از سال ۱۳۹۰ تا امروز ترسیم شده و بر اساس میانگین گزارش‌های سالانه شرکت‌ها و نهادهای امنیتی جهانی است؛ عدد دقیق و رسمی برای مقایسه سال‌به‌سال نیست، بلکه شکل کلی رشد را نشان می‌دهد. طبق این گزارش‌ها، رشد در سال‌های اخیر به‌ویژه با گسترش اینترنت اشیا، کار از راه دور و استفاده از هوش مصنوعی در حملات شتاب گرفته است.</p>
+</div>
+<p id="chartDesc" style="color:var(--muted);font-size:14.5px;line-height:1.75;margin-top:12px">این نمودار برای نمایش روند کلی و صعودی حملات سایبری در جهان از سال ۱۳۹۰ تا امروز ترسیم شده و بر اساس میانگین گزارش‌های سالانه شرکت‌ها و نهادهای امنیتی جهانی است؛ عدد دقیق و رسمی برای مقایسه سال‌به‌سال نیست، بلکه شکل کلی رشد را نشان می‌دهد. طبق این گزارش‌ها، رشد در سال‌های اخیر به‌ویژه با گسترش اینترنت اشیا، کار از راه دور و استفاده از هوش مصنوعی در حملات شتاب گرفته است.</p>
 </div></section>
 
 <section><div class="wrap">
@@ -316,7 +385,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 88px)}
 
 </main>
 
-<section id="detailpage" hidden><div class="wrap">
+<section id="detailpage" class="pageview" hidden><div class="wrap">
 <a class="back backlink" href="#home">→ بازگشت به صفحه اصلی</a>
 <div class="dhead">
 <div id="dIcon" class="dicon"></div>
@@ -328,7 +397,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 88px)}
 <div id="dBody" class="dbody"></div>
 </div></section>
 
-<section id="pwpage" hidden><div class="wrap">
+<section id="pwpage" class="pageview" hidden><div class="wrap">
 <a class="back backlink" href="#home">→ بازگشت به صفحه اصلی</a>
 <div class="gen">
 <h2 id="h2Gen">ساخت رمز عبور قوی</h2>
@@ -357,14 +426,14 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 88px)}
 <details style="margin-top:12px"><summary><span class="t" style="font-weight:700" id="pwExplainTitle">توضیح کامل درباره قدرت رمز عبور</span><span class="arr"></span></summary><div class="more" id="pwExplainBody"><p>این ابزار طول رمز، ترکیب حروف بزرگ و کوچک، عدد و نماد را می‌سنجد. امتیاز بالا یعنی رمز در برابر حدس زدن و حمله آزمون‌وخطا مقاوم‌تر است، اما نشانه امن بودن مطلق نیست.</p><ul><li>طول بیش از ۱۲ کاراکتر مهم‌ترین عامل است</li><li>رمزهای رایج مثل 123456 یا نام و تاریخ تولد حتی با نماد هم ضعیف‌اند</li><li>رمز واقعی خود را در هیچ سایتی برای آزمایش وارد نکنید؛ یک نمونه مشابه بنویسید</li></ul><p>این ابزار تنها در مرورگر شما اجرا می‌شود و چیزی ارسال یا ذخیره نمی‌کند.</p></div></details>
 </div></div></section>
 
-<section id="quizpage" hidden><div class="wrap">
+<section id="quizpage" class="pageview" hidden><div class="wrap">
 <a class="back backlink" href="#home">→ بازگشت به صفحه اصلی</a>
 <h2 id="h2Quiz">خودت را امتحان کن</h2>
 <div id="quizBox"></div>
 <div id="quizResult"></div>
 </div></section>
 
-<section id="checklistpage" hidden><div class="wrap">
+<section id="checklistpage" class="pageview" hidden><div class="wrap">
 <a class="back backlink" href="#home">→ بازگشت به صفحه اصلی</a>
 <h2 id="h2Checklist">چک‌لیست امنیتی</h2>
 <div id="printArea">
@@ -373,7 +442,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 88px)}
 <button type="button" class="btn printbtn" id="printBtn"><span id="printBtnTxt">چاپ این چک‌لیست</span></button>
 </div></section>
 
-<footer><span style="opacity:.7;font-size:13px" id="updateDate">آخرین به‌روزرسانی: ۲۸ آبان ۱۴۰۵</span><br><br><span style="opacity:.8" id="footerLabel">طراح و کدنویس :</span><br><span style="font-size:20px;font-weight:900;color:var(--text)" id="footerName">سید آتیلا حسینی</span></footer>
+<footer><span style="opacity:.7;font-size:12.5px" id="updateDate">آخرین به‌روزرسانی: ۲۸ آبان ۱۴۰۵</span><br><br><span style="opacity:.8" id="footerLabel">طراح و کدنویس :</span><br><span style="font-size:20px;font-weight:900;color:var(--text)" id="footerName">سید آتیلا حسینی</span></footer>
 
 <script>
 const themeBtn=document.getElementById('themeBtn'),mq=window.matchMedia('(prefers-color-scheme: dark)');
@@ -435,7 +504,7 @@ const STR={
  navPwTxt:{fa:'رمز عبور',en:'Password'},
  navClTxt:{fa:'چک\u200cلیست',en:'Checklist'},
  navFaqTxt:{fa:'سؤالات',en:'FAQ'},
- updateDate:{fa:'آخرین به\u200cروزرسانی ۱ آذر ۱۴۰۵',en:'Last updated: November 22, 2026'},
+ updateDate:{fa:'آخرین به\u200cروزرسانی: ۲۸ آبان ۱۴۰۵',en:'Last updated: November 19, 2026'},
  promoQuizTitle:{fa:'خودت را امتحان کن',en:'Test yourself'},
  promoQuizDesc:{fa:'با یک آزمون کوتاه ۶ سؤالی، آگاهی امنیتی خودت را بسنج.',en:'Take a short 6-question quiz to test your security awareness.'},
  promoClTitle:{fa:'چک\u200cلیست امنیتی',en:'Security checklist'},
@@ -613,6 +682,12 @@ const scrollBar=document.getElementById('scrollBar');
 function updateScrollBar(){const h=document.documentElement.scrollHeight-window.innerHeight;const pct=h>0?(window.scrollY/h*100):0;scrollBar.style.width=pct+'%'}
 window.addEventListener('scroll',()=>{const sc=window.scrollY>300;claudeFab.classList.toggle('show',sc);toTopBtn.classList.toggle('show',sc);updateScrollBar()},{passive:true});
 updateScrollBar();
+const chartWrap=document.getElementById('chartWrap'),chartLine=document.getElementById('chartLine');
+if(chartWrap&&chartLine){
+  try{const len=chartLine.getTotalLength();chartLine.style.strokeDasharray=len;chartLine.style.strokeDashoffset=len;}catch(e){}
+  const chartObs=new IntersectionObserver((entries)=>{entries.forEach(en=>{if(en.isIntersecting){chartWrap.classList.add('drawn');chartObs.unobserve(en.target)}})},{threshold:0.3});
+  chartObs.observe(chartWrap);
+}
 const SETS={oUp:'ABCDEFGHJKLMNPQRSTUVWXYZ',oLow:'abcdefghijkmnopqrstuvwxyz',oNum:'23456789',oSym:'!@#$%^&*()-_=+?'};
 const gLen=document.getElementById('gLen'),gLenVal=document.getElementById('gLenVal'),gOut=document.getElementById('gOut'),gMsg=document.getElementById('gMsg');
 function rnd(n){const m=Math.floor(4294967296/n)*n,a=new Uint32Array(1);do{crypto.getRandomValues(a)}while(a[0]>=m);return a[0]%n}
@@ -672,6 +747,20 @@ function showDetail(idx){
   dBody.classList.add('fade-up');
   requestAnimationFrame(()=>requestAnimationFrame(()=>dBody.classList.add('in')));
 }
+let currentPageEl=home;
+function switchPage(target){
+  if(target===currentPageEl){target.hidden=false;return}
+  const prev=currentPageEl;
+  if(prev&&prev!==target){
+    prev.classList.add('page-leave');
+    setTimeout(()=>{if(prev!==currentPageEl){prev.hidden=true;prev.classList.remove('page-leave')}},180);
+  }
+  target.hidden=false;
+  target.classList.add('page-leave');
+  void target.offsetWidth;
+  target.classList.remove('page-leave');
+  currentPageEl=target;
+}
 function route(){
   const h=location.hash.slice(1);
   const isPw=h==='password';
@@ -679,13 +768,10 @@ function route(){
   const isChecklist=h==='checklist';
   const dMatch=/^d(\d+)$/.exec(h);
   const isDetail=!!dMatch;
-  pwpage.hidden=!isPw;
-  detailpage.hidden=!isDetail;
-  quizpage.hidden=!isQuiz;
-  checklistpage.hidden=!isChecklist;
-  home.hidden=isPw||isDetail||isQuiz||isChecklist;
-  if(isDetail){showDetail(+dMatch[1]);window.scrollTo(0,0)}
-  else if(isPw||isQuiz||isChecklist)window.scrollTo(0,0);
+  const target=isDetail?detailpage:isPw?pwpage:isQuiz?quizpage:isChecklist?checklistpage:home;
+  if(isDetail){showDetail(+dMatch[1])}
+  switchPage(target);
+  if(isDetail||isPw||isQuiz||isChecklist)window.scrollTo(0,0);
   else if(h){const el=document.getElementById(h);if(el)el.scrollIntoView()}
   const navHash=(h===''?'home':h);
   document.querySelectorAll('.navitem').forEach(a=>{a.classList.toggle('active',a.dataset.hash===navHash)});
