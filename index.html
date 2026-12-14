@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>امنیت سایبری | آموزش کامل امنیت سایبری، تست و ساخت رمز عبور</title>
+<title>امنیت سایبری | سپر دیجیتال شما</title>
 <meta name="google-site-verification" content="ffjI-fbzIf3GQPQiTl9MMZZQ6GryWbi0Ry9vJczElGg" />
 <meta name="google-site-verification" content="3zK64PvjRM6W9uevlwBnOpJaJR22zduQvZ73j9WgDnc" />
 <meta name="description" content="راهنمای جامع امنیت سایبری: آشنایی با تهدیدهای رایج مثل فیشینگ، بدافزار و باج‌افزار، آزمون امنیتی، چک‌لیست، و ابزار تست و ساخت رمز عبور قوی.">
@@ -220,6 +220,22 @@ html[dir="ltr"] #claudeFab{left:auto;right:14px}
 .quiz-opt.wrong input[type=radio]:checked{background:radial-gradient(circle, #e5484d 0 42%, var(--surface) 44%);border-color:#e5484d}
 .quiz-opt input[type=radio]:active{transform:scale(.88)}
 .navitem:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+/* Gate / "I'm not a robot" entry screen */
+body.gate-active{overflow:hidden}
+#gateScreen{position:fixed;inset:0;z-index:200;background:#ffffff;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .4s ease;padding:20px}
+#gateScreen.hide{opacity:0;pointer-events:none}
+.gate-card{background:#f5f7fa;border:1px solid #dbe3ee;border-radius:16px;padding:26px 28px;display:flex;flex-direction:column;align-items:stretch;gap:16px;box-shadow:0 12px 40px rgba(0,0,0,.18);max-width:320px;width:100%}
+.gate-row{display:flex;align-items:center;gap:14px}
+.gate-checkbox{width:28px;height:28px;border:2px solid #c3cedd;border-radius:6px;background:#ffffff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;transition:background .2s,border-color .2s}
+.gate-checkbox svg{width:18px;height:18px;opacity:0;transform:scale(.4);transition:opacity .25s ease,transform .25s cubic-bezier(.34,1.56,.64,1);color:#fff}
+.gate-checkbox.checked{background:var(--accent2);border-color:var(--accent2)}
+.gate-checkbox.checked svg{opacity:1;transform:scale(1)}
+.gate-label{font-size:15px;font-weight:700;color:#0f1b2d}
+.gate-loading{display:none;align-items:center;gap:8px;font-size:14px;color:#54627a}
+.gate-loading.show{display:flex}
+.gate-spinner{width:15px;height:15px;border:2px solid #dbe3ee;border-top-color:#0a7cff;border-radius:50%;animation:spin .7s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
 .qexplain{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--hero);font-size:var(--fs-sm);line-height:1.7;color:var(--text)}
 .qexplain.show{display:block}
 @media print{
@@ -241,7 +257,19 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 88px)}
 .navcenter span{color:var(--accent);font-weight:700;font-size:11.5px}
 </style>
 </head>
-<body>
+<body class="gate-active">
+<div id="gateScreen">
+<div style="text-align:center;font-weight:900;font-size:19px;color:#0f1b2d;margin-bottom:18px">☑️☑️ تأیید کنید که ربات نیستید ☑️☑️</div>
+<div class="gate-card">
+<div class="gate-row">
+<div class="gate-checkbox" id="gateCheckbox" role="checkbox" aria-checked="false" tabindex="0">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12 9 17 20 6"/></svg>
+</div>
+<span class="gate-label" id="gateLabelTxt">من ربات نیستم</span>
+</div>
+<div class="gate-loading" id="gateLoading"><span class="gate-spinner"></span><span id="gateLoadingTxt">در حال بارگذاری...</span></div>
+</div>
+</div>
 <div id="scrollBar"></div>
 <button id="themeBtn" type="button" aria-label="تغییر پوسته"></button>
 <button id="langBtn" type="button" aria-label="ترجمه به انگلیسی"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.8 4 6.2 4 9s-1.5 6.2-4 9c-2.5-2.8-4-6.2-4-9s1.5-6.2 4-9z"/></svg></button>
@@ -467,6 +495,20 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 88px)}
 <footer><span style="opacity:.7;font-size:12.5px" id="updateDate">آخرین به‌روزرسانی: ۲۳ آذر ۱۴۰۵</span><br><br><span style="opacity:.8" id="footerLabel">طراح و کدنویس :</span><br><span style="font-size:20px;font-weight:900;color:var(--text)" id="footerName">سید آتیلا حسینی</span></footer>
 
 <script>
+const gateScreen=document.getElementById('gateScreen'),gateCheckbox=document.getElementById('gateCheckbox'),gateLoading=document.getElementById('gateLoading');
+function activateGate(){
+ if(gateCheckbox.classList.contains('checked'))return;
+ gateCheckbox.classList.add('checked');
+ gateCheckbox.setAttribute('aria-checked','true');
+ setTimeout(()=>{gateLoading.classList.add('show')},300);
+ setTimeout(()=>{
+   gateScreen.classList.add('hide');
+   document.body.classList.remove('gate-active');
+   setTimeout(()=>{gateScreen.style.display='none'},450);
+ },1600);
+}
+gateCheckbox.addEventListener('click',activateGate);
+gateCheckbox.addEventListener('keydown',(e)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activateGate()}});
 const themeBtn=document.getElementById('themeBtn'),mq=window.matchMedia('(prefers-color-scheme: dark)');
 function isDark(){return document.documentElement.dataset.theme==='dark'}
 function paint(){themeBtn.textContent=isDark()?'☀️':'🌙'}
@@ -532,6 +574,8 @@ const STR={
  promoClTitle:{fa:'چک\u200cلیست امنیتی',en:'Security checklist'},
  promoClDesc:{fa:'۱۰ قانون طلایی امنیت را مرور و تیک بزن یا چاپ کن.',en:'Review the 10 golden security rules, check them off, or print them.'},
  contactFabTxt:{fa:'تماس با ما',en:'Contact us'},
+ gateLabelTxt:{fa:'من ربات نیستم',en:"I'm not a robot"},
+ gateLoadingTxt:{fa:'در حال بارگذاری...',en:'Loading...'},
  yr0:{fa:'۱۳۹۰',en:'1390'},yr1:{fa:'۱۳۹۲',en:'1392'},yr2:{fa:'۱۳۹۴',en:'1394'},yr3:{fa:'۱۳۹۶',en:'1396'},
  yr4:{fa:'۱۳۹۸',en:'1398'},yr5:{fa:'۱۴۰۰',en:'1400'},yr6:{fa:'۱۴۰۲',en:'1402'},yr7:{fa:'۱۴۰۴',en:'1404'}
 };
@@ -836,9 +880,4 @@ pwCheck.classList.toggle('show',s===5);
 <span id="navClTxt">چک‌لیست</span>
 </a>
 <a class="navitem" data-hash="h2Faq" href="#h2Faq">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/><path d="M12 15.5v-.3c0-.5.3-.9.8-1.2.5-.3.9-.8.9-1.4a1.7 1.7 0 00-1.7-1.6 1.7 1.7 0 00-1.7 1.3"/><circle cx="12" cy="17.8" r=".1" fill="currentColor"/></svg>
-<span id="navFaqTxt">سؤالات</span>
-</a>
-</nav>
-</body>
-</html>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/><path d="M12 15.5v-.3c0-.5.3-.9.8-1.2.5-.3.9-.8.9-1.4a1.7 1.7 0 
